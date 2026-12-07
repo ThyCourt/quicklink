@@ -107,6 +107,13 @@
     </main>
   </div>
   <div class="custom-cursor" id="customCursor"></div>
+  <script>
+    // Failsafe: reveal the page even if the loading animation script fails.
+    window.setTimeout(function () {
+      var screen = document.getElementById("loadingScreen");
+      if (screen) screen.classList.add("hidden");
+    }, 10000);
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
