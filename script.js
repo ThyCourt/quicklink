@@ -91,8 +91,8 @@ renderHistory();
 
 /* ─── LOADING SCREEN LOGIC ─── */
 (function () {
-    var loadingScreen = $('loadingScreen');
-    var loadingFrame = $('loadingFrame');
+    var loadingScreen = $('#loadingScreen');
+    var loadingFrame = $('#loadingFrame');
     if (!loadingScreen || !loadingFrame) return;
 
     var HTML = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
