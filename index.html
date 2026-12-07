@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F0">
+  <title>Quicklink</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loadingScreen">
+    <iframe id="loadingFrame" scrolling="no" frameborder="0" title="Loading..."></iframe>
+  </div>
+
+  <div class="site-shell">
+    <main class="page-wrap">
+      <header class="header">
+        <div class="header-right"><a href="#shortener">URL Shortener</a> · <a href="#history">Recent Links</a></div>
+      </header>
+
+      <nav class="link-bar" aria-label="Main navigation">
+        <a href="#">HOME</a>
+        <a href="#shortener">SHORTEN A LINK</a>
+        <a href="#history">YOUR HISTORY</a>
+      </nav>
+
+      <section class="intro box">
+        <div class="box-title">Welcome to Quicklink</div>
+        <div class="box-body intro-body">
+          <h1>Make long URLs <span>short.</span></h1>
+          <p>A simple, free link shortener. No account required.</p>
+          <div class="marquee-container" aria-label="Quicklink announcement">
+            <div class="marquee-track">✦ FREE URL SHORTENING <span>•</span> FAST &amp; SIMPLE <span>•</span> SHARE YOUR LINKS <span>•</span> FREE URL SHORTENING <span>•</span> FAST &amp; SIMPLE <span>•</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <aside class="left-col">
+          <section class="box">
+            <div class="box-title">Quick Menu</div>
+            <div class="box-body menu-links">
+              <a href="#shortener">» Shorten a URL</a>
+              <a href="#history">» Recent links</a>
+              <a href="#about">» About Quicklink</a>
+            </div>
+          </section>
+          <section class="box">
+            <div class="box-title">Service Status</div>
+            <div class="box-body status-body"><span class="status-dot"></span> Shortening API<br><strong>Third-party service</strong><br><small>Powered by is.gd</small></div>
+          </section>
+        </aside>
+
+        <section class="center-col" id="shortener">
+          <div class="center-title">URL Shortener</div>
+          <p class="description">Paste your long URL below and click the button to create a shorter link.</p>
+          <form id="shorten-form">
+            <label for="url-input">ENTER YOUR LONG URL:</label>
+            <input id="url-input" type="url" placeholder="https://example.com/your/very/long/url" autocomplete="url" required>
+            <div class="btn-row">
+              <button id="shorten-btn" type="submit"><span class="btn-label">SHORTEN URL</span><span class="spinner"></span></button>
+              <button class="reset-btn" id="reset-btn" type="reset">CLEAR</button>
+            </div>
+          </form>
+          <div id="error" class="error" role="alert" hidden></div>
+          <section id="result" class="result" hidden aria-live="polite">
+            <div class="result-title">✓ YOUR SHORT LINK IS READY</div>
+            <a id="short-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <div class="btn-row result-actions">
+              <button id="copy-btn" type="button">COPY LINK</button>
+              <a id="open-link" class="retro-button" href="#" target="_blank" rel="noopener noreferrer">OPEN LINK</a>
+            </div>
+            <p id="copy-status"></p>
+          </section>
+          <div class="note">Note: Short links are created by the free is.gd service.</div>
+        </section>
+
+        <aside class="right-col">
+          <section class="box">
+            <div class="box-title">Information</div>
+            <div class="box-body">
+              <strong>How it works</strong>
+              <p>1. Paste a URL.</p>
+              <p>2. Click SHORTEN URL.</p>
+              <p>3. Copy and share the result.</p>
+              <hr>
+              <strong>Good to know</strong>
+              <p>Your recent links are saved only in this browser.</p>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="box history-box" id="history">
+        <div class="box-title">Recently Shortened Links <button id="clear-history" class="clear-btn" type="button" hidden>Clear history</button></div>
+        <div id="history-list" class="box-body history-list">
+          <div class="empty-state">No links yet. Your shortened URLs will appear here.</div>
+        </div>
+      </section>
+
+      <section class="box about-box" id="about">
+        <div class="box-title">About Quicklink</div>
+        <div class="box-body">Quicklink is a lightweight front-end hosted on GitHub Pages. It uses the public is.gd API to create short URLs. No paid hosting or account is required.</div>
+      </section>
+
+      <footer class="footer">Quicklink · Simple links, no fuss. · <a href="https://is.gd/" target="_blank" rel="noopener noreferrer">is.gd</a></footer>
+    </main>
+  </div>
+  <div class="custom-cursor" id="customCursor"></div>
+  <script src="script.js"></script>
+</body>
+</html>
